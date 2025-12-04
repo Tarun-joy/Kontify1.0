@@ -1,12 +1,15 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   MessageSquare,
   FileText,
   TextCursor,
   Layers,
   Sparkles,
+  Key,
+  Settings,
 } from 'lucide-react';
 
 interface NodeTypeItem {
@@ -124,9 +127,23 @@ const Sidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="p-4 border-t border-canvas-border">
-        <div className="text-xs text-canvas-text-muted text-center">
+      {/* Footer with Settings */}
+      <div className="p-4 border-t border-canvas-border space-y-2">
+        <Link
+          href="/credentials"
+          className="flex items-center gap-3 p-3 rounded-xl bg-canvas-elevated border border-canvas-border
+                   hover:border-canvas-accent/50 hover:bg-canvas-accent/5 transition-all duration-200 group"
+        >
+          <div className="p-2 rounded-lg bg-canvas-accent/20 group-hover:bg-canvas-accent/30 transition-colors">
+            <Key size={16} className="text-canvas-accent" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="font-medium text-canvas-text text-sm">Credentials</div>
+            <div className="text-xs text-canvas-text-muted">Manage API keys</div>
+          </div>
+          <Settings size={14} className="text-canvas-text-muted opacity-0 group-hover:opacity-100 transition-opacity" />
+        </Link>
+        <div className="text-xs text-canvas-text-muted text-center pt-2">
           Built with React Flow
         </div>
       </div>
