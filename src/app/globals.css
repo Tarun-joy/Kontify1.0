@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --canvas-bg: #0a0a0f;
+  --canvas-grid: #1a1a24;
+  --canvas-surface: #12121a;
+  --canvas-elevated: #1a1a28;
+  --canvas-border: #2a2a3a;
+  --canvas-accent: #6366f1;
+  --canvas-accent-hover: #818cf8;
+  --canvas-text: #e4e4eb;
+  --canvas-text-muted: #9898a8;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--canvas-bg);
+  color: var(--canvas-text);
+}
+
+/* React Flow Custom Styles */
+.react-flow__node {
+  cursor: grab;
+}
+
+.react-flow__node:active {
+  cursor: grabbing;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid var(--canvas-border) !important;
+  background: var(--canvas-surface) !important;
+  transition: all 0.2s ease;
+}
+
+.react-flow__handle:hover {
+  border-color: var(--canvas-accent) !important;
+  background: var(--canvas-accent) !important;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+}
+
+.react-flow__edge-path {
+  stroke: var(--canvas-border);
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--canvas-accent);
+}
+
+.react-flow__background {
+  background: var(--canvas-bg) !important;
+}
+
+.react-flow__minimap {
+  background: var(--canvas-surface) !important;
+  border: 1px solid var(--canvas-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(99, 102, 241, 0.1) !important;
+}
+
+.react-flow__controls {
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid var(--canvas-border) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--canvas-surface) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--canvas-border) !important;
+  color: var(--canvas-text-muted) !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--canvas-elevated) !important;
+  color: var(--canvas-text) !important;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--canvas-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--canvas-text-muted);
+}
+
+/* Node animations */
+.node-enter {
+  animation: nodeEnter 0.3s ease-out;
+}
+
+@keyframes nodeEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Editor styles */
+.notion-editor {
+  min-height: 200px;
+  outline: none;
+  line-height: 1.7;
+}
+
+.notion-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--canvas-text-muted);
+  pointer-events: none;
+}
+
+.notion-editor h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.notion-editor h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.notion-editor h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.notion-editor p {
+  margin-bottom: 0.5rem;
+}
+
+.notion-editor ul,
+.notion-editor ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.notion-editor blockquote {
+  border-left: 3px solid var(--canvas-accent);
+  padding-left: 1rem;
+  margin: 0.5rem 0;
+  color: var(--canvas-text-muted);
+}
+
+.notion-editor code {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--canvas-elevated);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.notion-editor pre {
+  background: var(--canvas-elevated);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.notion-editor pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Drag overlay styles */
+.drag-overlay {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.8;
+}
